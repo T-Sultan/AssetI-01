@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AssetIQ Energies · Pilot Console</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="ov" id="login" role="dialog" aria-modal="true" aria-labelledby="lt">
+ <form id="lf" class="lc" autocomplete="on">
+  <div class="logo">Asset<b>IQ</b> Energies</div>
+  <h2 id="lt">Sign in to the pilot console</h2>
+  <p class="mu" style="margin:0 0 6px">Authorised pilot staff only. Demo accounts: Software Engineer, Project Manager, Managing Director and Chief Financial Officer.</p>
+  <label for="lu">Username</label><input id="lu" type="text" autocomplete="username" required>
+  <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+  <div class="mu" style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox"><label for="sh">Show password</label></div>
+  <div id="le" class="fail" role="alert"></div>
+  <button class="on" type="submit">Sign in</button>
+ </form>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<header>
+ <div class="logo">Asset<b>IQ</b> Energies</div>
+ <div class="site"><strong>Shell Flow Station 1 · Porthhacourt</strong> · Niger Delta · 4 assets</div>
+ <label class="mode-label" for="operatingMode">System mode</label><select id="operatingMode" aria-label="System operating mode"><option value="advisory">Advisory</option><option value="monitoring">Monitoring only</option><option value="maintenance">Maintenance planning</option><option value="inspection">Inspection readiness</option><option value="management">Management summary</option></select>
+ <span id="modeBadge" class="badge">ADVISORY · READ-ONLY</span>
+ <span class="live mu"><i></i><span id="clock">Day 1 06:00</span></span>
+ <div class="sp"></div>
+ <button id="auto" title="Simulates qualified staff verifying alerts">Staff verify: manual</button>
+ <button id="theme">Blue theme</button>
+ <span id="who" class="mu"></span><button id="pdf" class="on hid">Download report (PDF)</button><button id="out" class="hid">Sign out</button>
+</header>
+<main>
+<section class="kpis" id="kpis"></section>
+<section id="sessionReport" class="session-report" aria-live="polite"></section>
+<nav class="tabs" id="tabs">
+ <button data-t="mon" class="on">Live monitor</button><button data-t="evi">Pilot evidence</button><button data-t="plan">Architecture &amp; funding</button>
+</nav>
+
+<section id="t-mon">
+ <div class="assets" id="assets"></div>
+ <div class="cols">
+  <div class="pn">
+   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between">
+    <h2 id="dTitle"></h2><span id="dMeta" class="mu"></span></div>
+   <div class="grid4" id="charts"></div>
+   <h3>Failure-mode risk</h3><div id="risks"></div>
+   <h3 style="margin-top:12px">Test the system</h3>
+   <p class="mu" style="margin:4px 0 8px">Inject a developing fault, or a harmless operating change to test false alerts. Alerts need staff verification.</p>
+   <div id="inj" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+  <div>
+   <div class="pn"><h3>Advisory alert queue</h3><div id="alerts" style="margin-top:8px"></div></div>
+   <div class="pn" style="margin-top:12px"><h3>Event log</h3><div class="log" id="log"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="t-evi" class="hid">
+ <div class="ev" id="ev"></div>
+ <div class="pn wrap"><h3>Alert ledger</h3>
+  <table><thead><tr><th>Time</th><th>Asset</th><th>Failure mode</th><th>Severity</th><th>Confidence</th><th>Outcome</th><th>Response</th></tr></thead><tbody id="ledger"></tbody></table></div>
+</section>
+
+<section id="t-plan" class="hid">
+ <div class="pn"><h3>Data path: read-only, designed with the operator’s controls and cybersecurity teams</h3>
+  <div class="flow">
+   <div><b>Existing sensors, PLC/DCS</b>Reuse current tags first</div><em>›</em>
+   <div><b>New sensors</b>Only for agreed failure modes</div><em>›</em>
+   <div class="z"><b>OT/IT boundary</b>Read-only OPC UA gateway, DMZ, no write-back</div><em>›</em>
+   <div><b>Historian</b>Time-series store, quality flags</div><em>›</em>
+   <div><b>AssetIQ analytics</b>Baselines, signature matching, trend to limit</div><em>›</em>
+   <div><b>Qualified staff</b>Verify, inspect, decide</div>
+  </div></div>
+ <div class="cols" style="margin-top:12px">
+  <div class="pn wrap"><h3>Failure-mode register (agreed with reliability &amp; inspection specialists)</h3>
+   <table><thead><tr><th>Asset</th><th>Failure mode</th><th>Signals watched</th><th>Verification</th></tr></thead><tbody id="reg"></tbody></table>
+   <h3 style="margin-top:14px">Pilot timeline (26 weeks)</h3>
+   <table><tbody>
+   <tr><td>Weeks 1–4</td><td>Site survey, asset selection, failure-mode workshop, cybersecurity review</td></tr>
+   <tr><td>Weeks 5–8</td><td>Install only the missing sensors, connect gateway, check data quality</td></tr>
+   <tr><td>Weeks 9–20</td><td>Advisory run: staff verify every alert, inspection results logged</td></tr>
+   <tr><td>Weeks 21–26</td><td>Evidence pack for the operator, Ministry and investors</td></tr></tbody></table>
+  </div>
+  <div class="pn"><h3>US$100,000 pilot allocation</h3><div id="fund" style="margin-top:8px"></div>
+   <h3 style="margin-top:14px">Scale-up estimate</h3>
+   <p class="mu" style="margin:4px 0">Illustrative; replace with pilot evidence.</p>
+   <label>Sites: <b id="sv">10</b></label><input id="sites" type="range" min="1" max="40" value="10">
+   <div id="roi"></div></div>
+ </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
